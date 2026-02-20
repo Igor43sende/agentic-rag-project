@@ -37,6 +37,24 @@ class ShortTermMemory():
             return False
         self.sessions[session_id] = []
         return True
+    
+    def has_session(self, session_id: str) -> bool:
+    """Check if a session exists"""
+    return session_id in self.sessions
+
+    def add_run(self, session_id: str, run_object: Any) -> None:
+    """Add a run object to a session"""
+    if session_id not in self.sessions:
+        self.create_session(session_id)
+    self.sessions[session_id].append(run_object)
+
+    def get_runs(self, session_id: str) -> List[Any]:
+    """Return all runs for a session"""
+    return self.sessions.get(session_id, [])
+
+    def reset_session(self, session_id: str) -> None:
+    """Clear a session's history"""
+    self.sessions[session_id] = []
 
     def delete_session(self, session_id: str) -> bool:
         """Delete a session
